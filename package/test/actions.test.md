@@ -105,3 +105,25 @@ deep
 after
 /section
 ```
+
+## Streaming preserves the output of each action
+
+```file:config.yaml
+config:
+  actions:
+    - expression: "emit lines"
+      execute: "printf '  start\\nend\\n'"
+```
+
+```file:stream.txt
+emit lines
+```
+
+```execute
+aux4 playbook execute stream.txt --config --stream true | sed 's/^  /kept /'
+```
+
+```expect
+kept start
+end
+```

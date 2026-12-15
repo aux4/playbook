@@ -1,7 +1,7 @@
 {
   "scope": "aux4",
   "name": "playbook",
-  "version": "2.0.7",
+  "version": "2.1.0",
   "description": "Natural language script execution engine",
   "license": "Apache-2.0",
   "git": "https://github.com/aux4/playbook",
@@ -36,7 +36,7 @@
         {
           "name": "execute",
           "execute": [
-            "node ${packageDir}/lib/aux4-playbook.mjs execute values(file,actions,loadActions) value(*)"
+            "node ${packageDir}/lib/aux4-playbook.mjs execute values(file,actions,loadActions,stream) value(*)"
           ],
           "help": {
             "text": "Execute a playbook script file",
@@ -50,6 +50,11 @@
                 "name": "actions",
                 "text": "Action definitions from config.yaml",
                 "default": "[]"
+              },
+              {
+                "name": "stream",
+                "text": "Forward action output immediately, including JSON Lines",
+                "default": "false"
               },
               {
                 "name": "loadActions",

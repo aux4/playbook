@@ -36,14 +36,15 @@ if (action === "execute") {
   const file = args[1];
   const actionsJson = args[2] || "[]";
   const loadActionsArg = args[3] || "";
-  const paramsJson = args[4] || "{}";
+  playbook.stream = args[4] === "true";
+  const paramsJson = args[5] || args[4] || "{}";
 
   if (!file) {
     console.error("No file provided.");
     process.exit(3);
   }
 
-  const AUX4_INTERNAL = new Set(["packageDir", "aux4HomeDir", "configDir", "file", "actions"]);
+  const AUX4_INTERNAL = new Set(["packageDir", "aux4HomeDir", "configDir", "file", "actions", "stream"]);
   let context = {};
   try {
     const parsed = JSON.parse(paramsJson);

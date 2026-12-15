@@ -28,6 +28,8 @@ Hello World!
 
 ## Commands
 
+Run `aux4 playbook execute steps.txt --stream true` to forward action stdout as it arrives. This preserves JSON Lines and whitespace. Steps still run in order and a failed command stops execution. The default buffers each action until it completes.
+
 | Command | Description |
 |---------|-------------|
 | `aux4 playbook execute <file>` | Execute a playbook script file |
